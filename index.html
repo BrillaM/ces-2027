@@ -21,10 +21,9 @@
 #plan .district{font-size:11px;letter-spacing:2px;fill:#4c7596}
 #places{margin:10px 0}#venueMap #picked{font-weight:600;color:#184ed5}
 #exhibitors details{margin-top:9px}#exhibitors summary{cursor:pointer;color:#456183}
+#mapToggle[open] .expandMap,#mapToggle:not([open]) .collapseMap{display:none}
 </style>
-<details><summary>更多展厅、楼层及会议室筛选</summary><div id=places><label for=venue>展馆</label><select id=venue></select><label for=hall>展厅 / 楼层</label><select id=hall></select></div></details><p>跨馆展商在各相关展馆均可查到，结果按展商 ID 去重。</p><nav><input id=q placeholder="搜索展商、品牌、展馆或展位号" type=search><select aria-label="国家或地区" id=country></select><select aria-label="品类" id=cat></select><button id=reset>清空筛选</button></nav>
-<div class=row><div id=chips></div><div id=count></div></div>
-<button id=linked style="margin-bottom:12px">只看有相关议程的展商</button><div id=venueMap><div class=row><b>点选展馆 · 拉斯维加斯</b><a href="https://www.ces.tech/explore-ces/maps-and-locations/" target="_blank" rel="noopener">官方地图 ↗</a></div>
+<details id="mapToggle" style="margin-bottom:14px"><summary style="color:#184ed5;font-weight:600;width:fit-content"><span class="expandMap">展开地图</span><span class="collapseMap">收起地图</span></summary><div id=venueMap><div class=row><b>点选展馆 · 拉斯维加斯</b><a href="https://www.ces.tech/explore-ces/maps-and-locations/" target="_blank" rel="noopener">官方地图 ↗</a></div>
 <div id=mapScroll><svg id=plan viewBox="0 0 1080 424" aria-label="展馆选择示意图，点击场馆或展厅筛选">
 <defs><pattern id=blocks width="104" height="73" patternUnits="userSpaceOnUse"><rect width="104" height="73" fill="#e8eef2"/><path d="M0 0H104V73H0Z M55 0V73M0 40H55" fill="none" stroke="#f9fcfd" stroke-width="4"/></pattern></defs>
 <rect width="1080" height="424" fill="url(#blocks)"/>
@@ -43,7 +42,9 @@
 <text x="698" y="362" class="road">数字为展商记录数 · 跨馆可重复</text>
 <text x="698" y="386" class="road">位置及楼层示意 · 非等比例</text>
 <g id=mapPins></g></svg></div>
-<div class=row><div id=picked></div><div><button id=unknown></button> <button id=allSites>全部展馆</button> <button id=jump class=on>查看名单 ↓</button></div></div></div><article id=list></article><footer><button id=prev>← 上一页</button><div id=page></div><button id=next>下一页 →</button></footer><p>来源为 CES 官方目录，数据快照截至 2026 年 12 月 16 日。每条记录可含多个品类，中文名称含品牌简称及补充表高置信匹配，官网含自动匹配结果，请以企业信息为准。</p><br>
+<div class=row><div id=picked></div><div><button id=unknown></button> <button id=allSites>全部展馆</button> <button id=jump class=on>查看名单 ↓</button></div></div></div></details><details><summary>更多展厅、楼层及会议室筛选</summary><div id=places><label for=venue>展馆</label><select id=venue></select><label for=hall>展厅 / 楼层</label><select id=hall></select></div></details><p>跨馆展商在各相关展馆均可查到，结果按展商 ID 去重。</p><nav><input id=q placeholder="搜索展商、品牌、展馆或展位号" type=search><select aria-label="国家或地区" id=country></select><select aria-label="品类" id=cat></select><button id=reset>清空筛选</button></nav>
+<div class=row><div id=chips></div><div id=count></div></div>
+<button id=linked style="margin-bottom:12px">只看有相关议程的展商</button><article id=list></article><footer><button id=prev>← 上一页</button><div id=page></div><button id=next>下一页 →</button></footer><p>来源为 CES 官方目录，数据快照截至 2026 年 12 月 16 日。每条记录可含多个品类，中文名称含品牌简称及补充表高置信匹配，官网含自动匹配结果，请以企业信息为准。</p><br>
 </div><div id=forum hidden>
 <style>
 #forum nav{grid-template-columns:2fr 1fr 1fr auto}#forum article>div{grid-template-columns:17% 43% 24% 16%;background:white;color:inherit;padding:18px;border-top:1px solid #e4eaf4}#forum article>div:hover{background:#f8faff}#dates{display:flex;gap:6px;flex-wrap:wrap}#dates button{padding:6px 12px}#forum b{display:block}#forum em{margin-left:0}#forum span:last-child a{display:block}#forum article>div:first-child{border:0}#forum select{max-width:100%}#focus{font-weight:600;color:#154ccc} @media(max-width:760px){#forum nav{grid-template-columns:1fr 1fr}#forum article>div{display:block}}
