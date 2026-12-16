@@ -5,7 +5,43 @@
 </style>
 <header><strong>CES 2027</strong><a href="https://docs.google.com/spreadsheets/d/1zbJWW7WzRr4Q0I9N_7D6-nYOTk16c3HJ1I8fmeS-9-4/edit#gid=27121499" target=_blank>查看 Google 表格 ↗</a></header>
 <main><section><svg id=wave viewBox="0 0 700 180" preserveAspectRatio="none"></svg><div><small>LAS VEGAS　 /　 JAN 6 – 9, 2027</small><h1>CES 2027 展商索引</h1>4,314 条记录　·　51 个国家和地区　·　7 条地区待定</div></section><div class=row><div><button id=expo>展商索引</button> <button id=agenda>论坛与活动 · 410</button></div><a id=official href="https://www.ces.tech/schedule/" target=_blank>CES 官方日程 ↗</a></div><div id=exhibitors>
-<style>#places{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:10px;align-items:center;margin-top:18px}#places label{font-weight:600}#exhibitors nav{margin:12px 0}@media(max-width:720px){#places{grid-template-columns:auto minmax(0,1fr)}}</style><div id=places><label for=venue>展馆</label><select id=venue></select><label for=hall>展厅 / 楼层</label><select id=hall></select></div><p>跨馆展商在各相关展馆均可查到，结果按展商 ID 去重。</p><nav><input id=q placeholder="搜索展商、品牌、展馆或展位号" type=search><select aria-label="国家或地区" id=country></select><select aria-label="品类" id=cat></select><button id=reset>清空筛选</button></nav>
+<style>#places{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:10px;align-items:center;margin-top:18px}#places label{font-weight:600}#exhibitors nav{margin:12px 0}@media(max-width:720px){#places{grid-template-columns:auto minmax(0,1fr)}}</style><style>
+#venueMap{border:1px solid #ccdbe9;border-radius:16px;background:white;overflow:hidden;margin-top:18px}
+#venueMap .row{margin:0;padding:11px 16px}#venueMap .row b{font-size:15px}
+#mapScroll{overflow:auto;background:#edf2f5}
+#plan{opacity:1;display:block;width:100%;min-width:830px;height:auto;position:static}
+#plan text{font-family:system-ui;pointer-events:none;fill:#253d58;font-size:13px;font-weight:600}
+#plan .zone{cursor:pointer;outline:none}
+#plan .zone rect{fill:white;stroke:#afc4d9;stroke-width:1.3}
+#plan .zone:hover rect,#plan .zone:focus rect{fill:#e0ecff;stroke:#2458ef;stroke-width:2.5}
+#plan .zone.active rect{fill:#184ed5;stroke:#133ead}
+#plan .zone.active text{fill:white}
+#plan .zone .qty{font-size:13px;fill:#1d56cb}
+#plan .road{font-size:11px;letter-spacing:2px;fill:#778a9a}
+#plan .district{font-size:11px;letter-spacing:2px;fill:#4c7596}
+#places{margin:10px 0}#venueMap #picked{font-weight:600;color:#184ed5}
+#exhibitors details{margin-top:9px}#exhibitors summary{cursor:pointer;color:#456183}
+</style>
+<div id=venueMap><div class=row><b>点选展馆 · 拉斯维加斯</b><a href="https://www.ces.tech/explore-ces/maps-and-locations/" target="_blank" rel="noopener">官方地图 ↗</a></div>
+<div id=mapScroll><svg id=plan viewBox="0 0 1080 424" aria-label="展馆选择示意图，点击场馆或展厅筛选">
+<defs><pattern id=blocks width="104" height="73" patternUnits="userSpaceOnUse"><rect width="104" height="73" fill="#e8eef2"/><path d="M0 0H104V73H0Z M55 0V73M0 40H55" fill="none" stroke="#f9fcfd" stroke-width="4"/></pattern></defs>
+<rect width="1080" height="424" fill="url(#blocks)"/>
+<path d="M0 197H455L657 90H1080M0 298H680M95 424L240 0M571 424V112L633 0" fill="none" stroke="white" stroke-width="14"/>
+<path d="M270 435L350 206L458 -20" stroke="white" stroke-width="33" fill="none"/><path d="M270 435L350 206L458 -20" stroke="#f2cc87" stroke-width="16" fill="none"/>
+<path d="M270 435L350 206L458 -20" stroke="white" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+<path d="M600 242Q623 207 669 223T721 288L644 310Z M19 60L92 42L131 94L44 122Z" fill="#cfe8dd"/>
+<path d="M14 287Q56 254 101 286L80 301H14Z" fill="#b6deef"/>
+<text x="42" y="40" text-anchor="middle">↑ N</text>
+<text class="road" transform="translate(310 365) rotate(-69)">LAS VEGAS BLVD</text>
+<text x="18" y="208" class="district">C SPACE / 酒店区</text>
+<text x="417" y="217" class="district">VENETIAN CAMPUS</text>
+<path d="M671 86H1028L1057 122V298H832V233H671Z" fill="#d5e4fd" stroke="#a8c4f4" stroke-width="2"/>
+<path d="M390 228H635V380H352Z" fill="#d2ede7" stroke="#9dd4c5" stroke-width="2"/>
+<text x="698" y="338" class="road">点击色块筛选 · 再次点击取消</text>
+<text x="698" y="362" class="road">数字为展商记录数 · 跨馆可重复</text>
+<text x="698" y="386" class="road">位置及楼层示意 · 非等比例</text>
+<g id=mapPins></g></svg></div>
+<div class=row><div id=picked></div><div><button id=unknown></button> <button id=allSites>全部展馆</button> <button id=jump class=on>查看名单 ↓</button></div></div></div><details><summary>更多展厅、楼层及会议室筛选</summary><div id=places><label for=venue>展馆</label><select id=venue></select><label for=hall>展厅 / 楼层</label><select id=hall></select></div></details><p>跨馆展商在各相关展馆均可查到，结果按展商 ID 去重。</p><nav><input id=q placeholder="搜索展商、品牌、展馆或展位号" type=search><select aria-label="国家或地区" id=country></select><select aria-label="品类" id=cat></select><button id=reset>清空筛选</button></nav>
 <div class=row><div id=chips></div><div id=count></div></div>
 <button id=linked style="margin-bottom:12px">只看有相关议程的展商</button><article id=list></article><footer><button id=prev>← 上一页</button><div id=page></div><button id=next>下一页 →</button></footer><p>来源为 CES 官方目录，数据快照截至 2026 年 12 月 16 日。每条记录可含多个品类，中文名称含品牌简称及补充表高置信匹配，官网含自动匹配结果，请以企业信息为准。</p><br>
 </div><div id=forum hidden>
@@ -69,8 +105,47 @@ fillHalls()
 venue.onchange=()=>{selected='';fillHalls();render()}
 hall.onchange=()=>{selected='';if(hall.value&&!venue.value){let h=hall.value;venue.value=campus(h);fillHalls();hall.value=h}render()}
 function fits(x){return areas.get(x[5]).some(h=>(!venue.value||campus(h)===venue.value)&&(!hall.value||hall.value===h))}
+const pins=[]
+function pin(prefix,title,x,y,w,h,part){
+let site=[...sites.keys()].find(n=>n.startsWith(prefix)),room=part?[...new Set([...areas.values()].flat())].find(n=>n.startsWith(part)):''
+if(!site||part&&!room)return
+let count=room?[...areas.values()].filter(a=>a.includes(room)).length:sites.get(site)
+let g=document.createElementNS('http://www.w3.org/2000/svg','g')
+g.setAttribute('class','zone');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',title+' '+count+' 条')
+g.innerHTML='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8"/><text x="'+(x+10)+'" y="'+(y+h/2+5)+'">'+title+'</text><text class="qty" text-anchor="end" x="'+(x+w-9)+'" y="'+(y+h/2+5)+'">'+count+'</text>'
+function pick(){let same=venue.value===site&&hall.value===room;venue.value=same&&!room?'':site;fillHalls();hall.value=same?'':room;selected='';render()}
+g.onclick=pick;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}
+el('mapPins').append(g);pins.push([g,site,room])}
+pin('Resorts','Resorts World',210,74,164,43)
+pin('Fontaine','Fontainebleau',460,23,174,44)
+pin('Westgate','Westgate',853,22,154,44)
+pin('Wynn','Wynn / Encore',419,136,185,48)
+pin('LVCC','LVCC 拉斯维加斯会展中心',688,98,343,43)
+pin('LVCC','西馆 · Diamond Lot',686,149,187,40,'LVCC, West Hall')
+pin('LVCC','北馆',881,149,151,40,'LVCC, North Hall')
+pin('LVCC','中央广场',686,196,137,34,'LVCC, Central Plaza')
+pin('LVCC','中央馆',832,196,200,34,'LVCC, Central Hall')
+pin('LVCC','南馆 1–2',686,239,153,43,'LVCC, South Halls')
+pin('LVCC','南馆 3 · 上层',847,239,185,43,'LVCC, South Hall 3')
+pin('Venetian Expo','Venetian Expo 威尼斯人',399,238,225,42)
+pin('Venetian Expo','一层 G 厅',386,287,119,36,'Venetian Expo, Level 1')
+pin('Venetian Expo','二层 A–D',512,287,113,36,'Venetian Expo, Level 2')
+pin('Venetian /','Venetian / Palazzo 套房',375,330,249,39)
+pin('Bellagio','Bellagio',120,225,170,42)
+pin('Vdara','Vdara',15,314,105,38)
+pin('Cosmopolitan','Cosmopolitan',127,303,167,42)
+pin('ARIA','ARIA · C Space',60,358,184,48)
+el('unknown').onclick=()=>{venue.value=venue.value==='展馆待公布'?'':'展馆待公布';venue.onchange()}
+el('allSites').onclick=()=>{venue.value='';venue.onchange()}
+el('jump').onclick=()=>el('chips').scrollIntoView({behavior:'smooth'})
+function syncMap(n){
+for(let [g,s,h] of pins){let on=s===venue.value&&(!h||h===hall.value);g.classList.toggle('active',on);g.setAttribute('aria-pressed',String(on))}
+el('unknown').textContent='待公布 '+sites.get('展馆待公布')
+el('picked').textContent=(venue.value||'全部展馆')+(hall.value?' / '+hallLabel(hall.value):'')+' · '+n.toLocaleString()+' 条'
+el('jump').textContent='查看 '+n.toLocaleString()+' 条结果 ↓'
+}
 function render(p=0){let k=q.value.trim().toLowerCase(),r=data.filter(x=>fits(x)&&(!linkedOnly||related.has(x[5]))&&(!selected||selected===x[5])&&(!c.value||c.value===x[6])&&(!t.value||tags(x).includes(t.value))&&(!web||x[4])&&(!fav||marks.has(x[5]))&&(!k||x.join(' ').toLowerCase().includes(k)))
-offset=Math.min(p,Math.max(0,Math.ceil(r.length/25)-1));el('count').textContent=r.length.toLocaleString()+' 条记录';el('page').textContent=(offset+1)+' / '+Math.max(1,Math.ceil(r.length/25));el('prev').disabled=!offset;el('next').disabled=(offset+1)*25>=r.length
+syncMap(r.length);offset=Math.min(p,Math.max(0,Math.ceil(r.length/25)-1));el('count').textContent=r.length.toLocaleString()+' 条记录';el('page').textContent=(offset+1)+' / '+Math.max(1,Math.ceil(r.length/25));el('prev').disabled=!offset;el('next').disabled=(offset+1)*25>=r.length
 for(let b of el('chips').children)b.classList.toggle('on',b.textContent==='全部'?!fav&&!web&&!t.value:b.textContent==='有官网'?web:b.textContent==='已收藏'?fav:t.value===b.textContent)
 let base='https://exhibitors.ces.tech/8_0/',link=(u,l)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+l+' ↗</a>'
 el('list').innerHTML=!r.length?'<div>没有匹配的记录，试试清空筛选。</div>':'<div><span>展商 / 国家和地区</span><span>官方品类</span><span>展位 / 场地</span><span>相关链接</span></div>'+r.slice(offset*25,offset*25+25).map(x=>{let [a,b,h,d,w,id,n,z]=x,u=encodeURIComponent(id);return '<div><span><b>'+esc(a)+'</b><p>'+esc(z)+' '+esc(n)+'</p></span><span>'+tags(x).map(v=>'<em>'+esc(v)+'</em>').join('')+'</span><span><b>'+esc(d||'待公布')+'</b><p>'+areas.get(id).map(z=>z&&venue.value&&campus(z)==venue.value&&(!hall.value||hall.value==z)?'<mark style="background:#e2eeff;color:#1749ac">'+esc(z)+'</mark>':esc(z||'展馆待公布')).join('<br>')+'</p>'+(d?link(base+'floorplan_link.cfm?exhid='+u+'&booth='+encodeURIComponent(d.split(/[、,\n]/)[0])+'&show_id=CES27','首个展位地图'):'')+'</span><span>'+link(base+'exhibitor/exhibitor-details.cfm?exhid='+u,'CES')+(/^https?:\/\//i.test(w)?link(w,'官网'):link('https://www.google.com/search?q='+encodeURIComponent(a+' '+n+' official website'),'搜官网'))+(related.has(id)?'<br><a href="#agenda/'+id+'">相关议程 · '+related.get(id).length+' 场 →</a>':'')+'<br><button style="padding:3px 10px" data-id="'+esc(id)+'">'+(marks.has(id)?'★ 已收藏':'☆ 收藏')+'</button></span></div>'}).join('')}
