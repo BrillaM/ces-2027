@@ -235,8 +235,8 @@ let englishGuide=false
 try{englishGuide=localStorage.getItem('cesGuideLang')==='en'}catch{}
 const zhChars=/[\u3400-\u9fff]/
 Object.assign(lexGuide,{"联系我们":"Contact Us","姓名（选填）":"Name (optional)","回复邮箱":"Email for replies","留言内容":"Message","发送留言":"Send message","提交后将前往 FormSubmit 完成验证，填写的信息将通过该服务转发给我们。请勿提交敏感信息。":"FormSubmit will verify and forward your details to us. Please leave out sensitive information.","关闭":"Close"})
-el('contactOpen').onclick=()=>el('contactBox').showModal()
-el('contactClose').onclick=()=>el('contactBox').close()
+document.getElementById('contactOpen').onclick=()=>document.getElementById('contactBox').showModal()
+document.getElementById('contactClose').onclick=()=>document.getElementById('contactBox').close()
 const guidePattern=new RegExp(Object.keys(lexGuide).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')).join('|'),'g')
 function toEnglish(v){
 if(!v||!zhChars.test(v))return v
