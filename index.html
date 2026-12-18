@@ -217,6 +217,7 @@ const zhChars=/[\u3400-\u9fff]/
 const guidePattern=new RegExp(Object.keys(lexGuide).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')).join('|'),'g')
 function toEnglish(v){
 if(!v||!zhChars.test(v))return v
+if(Object.prototype.hasOwnProperty.call(lexGuide,v.trim()))return v.replace(v.trim(),()=>lexGuide[v.trim()])
 return v.replace(/2026 年 12 月 (\d+) 日/g,'Dec $1, 2026').replace(/2027 年 1 月 4–9 日/g,'Jan 4–9, 2027').replace(/1 月 4–9 日/g,'Jan 4–9').replace(/1 ?月 ?([4-9]) ?日/g,'Jan $1').replace(/周([一二三四五六])/g,(_,day)=>['Mon','Tue','Wed','Thu','Fri','Sat']['一二三四五六'.indexOf(day)]).replace(' 在 CES 目录中的来源地为',' · CES region: ').replace(/(官方登记品类为|整理分类为)/g,'$1 ').replace(guidePattern,(k,i,str)=>zhChars.test(str[i-1]||'')||zhChars.test(str[i+k.length]||'')?k:lexGuide[k]).replace(/（/g,' (').replace(/）/g,')').replace(/、/g,', ').replace(/。/g,'. ').replace(/　/g,' ').replace(/  +/g,' ')
 }
 function initLanguages(){
