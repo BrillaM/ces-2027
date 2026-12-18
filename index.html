@@ -15,7 +15,27 @@ html[lang=en] .slot small{font-size:11px}
 html[lang=en] #list em{overflow-wrap:anywhere;max-width:100%}
 @media(max-width:760px){.guideTools{gap:9px}#langSwitch{padding:6px;min-width:72px;font-size:12px}html[lang=en] #switcher button{font-size:clamp(11px,3.2vw,14px)}html[lang=en] section div{font-size:12px;max-width:100%}html[lang=en] #mapToggle summary{font-size:13px}html[lang=en] #stats .bar3{grid-template-columns:1.5fr .55fr 97px}html[lang=en] nav input::placeholder{font-size:12px}}
 @media(max-width:360px){.guideTools a{font-size:10px}header strong{gap:5px;font-size:15px}html[lang=en] section{min-height:232px}}
-</style><header><strong>CES 2027</strong><div class="guideTools"><a href="https://docs.google.com/spreadsheets/d/1zbJWW7WzRr4Q0I9N_7D6-nYOTk16c3HJ1I8fmeS-9-4/edit#gid=27121499" target=_blank>查看 Google 表格 ↗</a><select id="langSwitch" aria-label="Language / 语言"><option value="zh">中文</option><option value="en">English</option></select></div></header>
+#contactOpen{font-size:13px;font-weight:600;color:#1649b4;background:none;border:0;padding:8px 0;white-space:nowrap;cursor:pointer}
+#contactBox{width:min(440px,92vw);max-height:90dvh;box-sizing:border-box;padding:24px;border:none;border-radius:20px;color:#15294a;background:white;margin:auto;box-shadow:0 20px 80px #10275035}
+#contactBox::backdrop{background:#10275077}
+#contactBox h2{margin:0;font-size:23px}
+#contactBox label{display:block;font-weight:600;font-size:14px;margin:16px 0}
+#contactBox input:not([type=hidden]),#contactBox textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #cbd9ee;border-radius:9px;padding:10px;margin-top:6px;font:400 16px system-ui;resize:vertical;height:auto}
+#contactBox button{cursor:pointer;border:0;border-radius:10px;background:#edf3ff;color:#1743cf;font-size:20px;padding:6px 12px}
+#contactBox button[type=submit]{background:#1743cf;color:white;width:100%;font-size:15px;padding:13px;margin-top:14px}
+#contactBox small{color:#526580;font-size:12px;line-height:1.5}
+@media(max-width:600px){header:has(#contactOpen){flex-wrap:wrap;height:auto;padding:12px 0;gap:8px}.guideTools{width:100%;justify-content:space-between;gap:4px}#contactOpen{font-size:12px}}
+</style><header><strong>CES 2027</strong><div class="guideTools"><a href="https://docs.google.com/spreadsheets/d/1zbJWW7WzRr4Q0I9N_7D6-nYOTk16c3HJ1I8fmeS-9-4/edit#gid=27121499" target=_blank>查看 Google 表格 ↗</a><button id="contactOpen" type="button">联系我们</button><select id="langSwitch" aria-label="Language / 语言"><option value="zh">中文</option><option value="en">English</option></select></div></header>
+<dialog id="contactBox" aria-labelledby="contactHeading">
+<div class="row"><h2 id="contactHeading">联系我们</h2><button type="button" aria-label="关闭" id="contactClose">×</button></div>
+<a href="mailto:Brillahc1201@gmail.com">Brillahc1201@gmail.com</a>
+<form action="https://formsubmit.co/Brillahc1201@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="CES 2027 · 网站留言 / Contact Us">
+<label>姓名（选填）<input name="name" autocomplete="name" maxlength="80"></label>
+<label>回复邮箱<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+<label>留言内容<textarea name="message" required rows="5" maxlength="4000"></textarea></label>
+<small>提交后将前往 FormSubmit 完成验证，填写的信息将通过该服务转发给我们。请勿提交敏感信息。</small>
+<button type="submit">发送留言</button></form></dialog>
 <main><section><svg id="sky" aria-hidden="true" viewBox="0 0 700 222" preserveAspectRatio="xMaxYMax meet">
 <defs>
 <radialGradient id="orb" cx=".32" cy=".28" r=".76"><stop stop-color="#73ffed"/><stop offset=".5" stop-color="#13bbf0"/><stop offset=".85" stop-color="#3652ec"/><stop offset="1" stop-color="#122379"/></radialGradient>
@@ -214,6 +234,9 @@ const lexGuide={"人工智能":"Artificial Intelligence","初创企业":"Startup
 let englishGuide=false
 try{englishGuide=localStorage.getItem('cesGuideLang')==='en'}catch{}
 const zhChars=/[\u3400-\u9fff]/
+Object.assign(lexGuide,{"联系我们":"Contact Us","姓名（选填）":"Name (optional)","回复邮箱":"Email for replies","留言内容":"Message","发送留言":"Send message","提交后将前往 FormSubmit 完成验证，填写的信息将通过该服务转发给我们。请勿提交敏感信息。":"FormSubmit will verify and forward your details to us. Please leave out sensitive information.","关闭":"Close"})
+el('contactOpen').onclick=()=>el('contactBox').showModal()
+el('contactClose').onclick=()=>el('contactBox').close()
 const guidePattern=new RegExp(Object.keys(lexGuide).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')).join('|'),'g')
 function toEnglish(v){
 if(!v||!zhChars.test(v))return v
