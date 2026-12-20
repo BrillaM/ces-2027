@@ -1,4 +1,11 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CES 2027 · 展商索引</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CQVED8RE8P"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-CQVED8RE8P',{allow_google_signals:false,allow_ad_personalization_signals:false});
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#14243c;font:14px/1.6 system-ui}main,header{width:min(1240px,94%);margin:auto}header,.row,footer{display:flex;align-items:center;gap:12px;justify-content:space-between}header{height:68px}strong{font-size:19px;letter-spacing:-.6px}strong:before{content:"///";color:#2458ef;letter-spacing:-2px;margin-right:10px;font:bold italic 22px Arial}a{color:#2054d8;text-decoration:none}a:hover{text-decoration:underline}section{position:relative;overflow:hidden;background:linear-gradient(110deg,#102c80,#215af0);color:white;border-radius:18px;padding:29px 34px}svg{position:absolute;right:0;top:0;width:59%;height:100%}h1{font-size:clamp(25px,3vw,40px);margin:7px 0;letter-spacing:-1px}section div{position:relative}small{letter-spacing:2px;color:#c1dcff}nav{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin:22px 0}button,input,select{font:inherit;background:white;color:inherit;border:1px solid #dae1ec;border-radius:9px;padding:11px 14px;min-width:0}button,select{cursor:pointer}button:hover,.on{color:#174dd6;background:#e8efff;border-color:#97b4ff}button:disabled{opacity:.4;cursor:auto}.row{flex-wrap:wrap;margin:16px 0}.row button{padding:5px 12px;border-radius:30px}article{background:white;border:1px solid #e0e6ee;border-radius:14px;overflow:hidden}article>div{display:grid;grid-template-columns:27% 25% 31% 17%;padding:18px 22px;align-items:center;border-top:1px solid #e9edf5}article>div:first-child{background:#edf1f8;color:#536682;border:none;padding-block:11px}article>div:hover{background:#f8faff}span{padding-right:14px;overflow-wrap:anywhere}b{font-size:16px}em{display:inline-block;font-style:normal;background:#eff4fc;color:#445c81;font-size:12px;padding:2px 7px;border-radius:5px;margin:2px}p{margin:3px 0;color:#66758a;font-size:13px}article a{display:inline-block;margin:3px 10px 3px 0}footer{padding:24px 0}#count{font-weight:600}#chips{display:flex;gap:7px;flex-wrap:wrap}
 @media(max-width:760px){nav{grid-template-columns:1fr 1fr}input{grid-column:1/-1}section{padding:20px}svg{opacity:.35}article>div{display:block;padding:15px}article>div:first-child{display:none}span{display:block;margin:5px 0}header{font-size:12px}strong{font-size:16px}nav button{grid-column:1/-1}}
@@ -530,5 +537,30 @@ window.scrollTo(0,0)}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 el('agenda').onclick=el('clearEvents').onclick=()=>go('agenda');el('expo').onclick=()=>go('expo')
 window.onhashchange=route;route();initLanguages()
+;(()=>{
+const report=(name,params={})=>gtag('event',name,{guide_language:document.documentElement.lang,...params})
+function section(){
+const mode=location.hash.slice(1).split('/')[0]
+report('guide_section',{guide_section:['agenda','stats','trip'].includes(mode)?mode:'expo'})
+}
+section()
+window.addEventListener('hashchange',section)
+document.addEventListener('change',e=>{
+if(e.target.id==='langSwitch')report('language_switch')
+if(['venue','hall'].includes(e.target.id)&&e.target.value)report('venue_filter',{venue_name:e.target.value.slice(0,90)})
+})
+document.addEventListener('click',e=>{
+const b=e.target.closest('button,a')
+if(!b)return
+if(b.id==='contactOpen')report('contact_open')
+if(['composeMail','mailAddress','copyMail'].includes(b.id))report('contact_action',{method:b.id})
+const {firm,book,talk,chip}=b.dataset
+if(chip)report('quick_filter',{filter_name:chip})
+if(firm)report('exhibitor_view',{exhibitor_id:firm})
+const id=book||(b.closest('#list')&&b.dataset.id)
+if(id)report(marks.has(id)?'exhibitor_plan_add':'exhibitor_plan_remove',{exhibitor_id:id})
+if(talk!=null&&events[+talk])report(talks3.has(key3(events[+talk]))?'session_plan_add':'session_plan_remove',{session_number:talk})
+})
+})()
 
 </script></html>
